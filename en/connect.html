@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Repe to an AI · Repe</title>
+<meta name="description" content="How to connect your Repe data to ChatGPT, Claude, Cursor or another AI assistant with the Repe MCP server.">
+<link rel="canonical" href="https://aandees.github.io/repe-web/en/connect">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Repe">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Connect Repe to an AI · Repe">
+<meta property="og:description" content="How to connect your Repe data to ChatGPT, Claude, Cursor or another AI assistant with the Repe MCP server.">
+<meta property="og:url" content="https://aandees.github.io/repe-web/en/connect">
+<meta property="og:image" content="https://aandees.github.io/repe-web/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0F1012" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F6F7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="../logo.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="site">
+  <div class="wrap wide">
+    <a class="brand" href="../en/"><img src="../logo.svg" alt="" width="32" height="32">Repe</a>
+    <nav class="links" aria-label="Main">
+      <a href="../en/#features">Features</a>
+      <a href="../en/connect">Connect an AI</a>
+      <a href="../en/help">Help</a>
+    </nav>
+    <details class="menu">
+      <summary aria-label="Open the menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Menu">
+        <a href="../en/#features">Features</a>
+        <a href="../en/connect">Connect an AI</a>
+        <a href="../en/help">Help</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main id="contenido" class="page-text">
+  <div class="wrap">
+<h1>Connect Repe to an AI</h1>
+<p class="lead">Repe has an MCP server (Model Context Protocol, the standard for connecting data to an AI): any compatible assistant can read your workouts, records and measurements to analyze your progress and, if you allow it, create routines or log measurements for you.</p>
+
+<p>Server address:</p>
+<pre><code>https://vazvpvtxljbjyhtmrglo.supabase.co/functions/v1/api/mcp</code></pre>
+
+<div class="notice">
+  It only gives access to <strong>your</strong> data, with the permissions you choose. What the AI reads is sent to its provider (OpenAI, Anthropic…).
+  You can remove the connection whenever you want in the app: <strong>Settings → Account → Connections and API</strong>.
+</div>
+
+<h2>ChatGPT</h2>
+<ol>
+  <li>In ChatGPT (web), open <strong>Settings → Apps &amp; Connectors → Advanced settings</strong> and turn on <strong>developer mode</strong>.</li>
+  <li>Go back to <strong>Apps &amp; Connectors</strong> and tap <strong>Create</strong>.</li>
+  <li>Name: <code>Repe</code>. MCP server URL: the one above. Authentication: <strong>OAuth</strong>.</li>
+  <li>The Repe page will open: sign in with your email or username and choose what ChatGPT can do.</li>
+  <li>In a new chat, turn on Repe in the <strong>+</strong> menu and ask, for example: "How did my training week go?".</li>
+</ol>
+
+<h2>Claude (claude.ai and the mobile app)</h2>
+<ol>
+  <li>On claude.ai, open <strong>Settings → Connectors → Add custom connector</strong>.</li>
+  <li>Name: <code>Repe</code>. URL: the one above.</li>
+  <li>Tap <strong>Connect</strong>, sign in with your Repe account and choose the permissions. The connector will also show up in the Claude mobile app.</li>
+</ol>
+
+<h2>Claude Code and Cursor</h2>
+<p>They also sign in with your Repe account, no keys needed:</p>
+<ul>
+  <li><strong>Claude Code</strong>: <code>claude mcp add --transport http repe https://vazvpvtxljbjyhtmrglo.supabase.co/functions/v1/api/mcp</code> and, inside Claude Code, <code>/mcp</code> → Repe → <strong>Authenticate</strong>.</li>
+  <li><strong>Cursor</strong>: in <code>mcp.json</code>, <code>{ "mcpServers": { "repe": { "url": "https://vazvpvtxljbjyhtmrglo.supabase.co/functions/v1/api/mcp" } } }</code> and tap <strong>Connect</strong> in the MCP settings.</li>
+</ul>
+<p>Claude Desktop uses the same connectors as claude.ai: if you've already added it there, it shows up by itself.</p>
+
+<h2>Personal keys (advanced)</h2>
+<p>For programs that can't sign in (scripts, iOS Shortcuts, automations) there are personal keys: in the app, <strong>Settings → Account → Connections and API → New key</strong>. When you create one you can copy the configuration for Claude Desktop, Claude Code or Cursor with the key inside. If your assistant lets you sign in, you don't need one.</p>
+
+<h2>Other assistants</h2>
+<p>It works with any assistant or program that supports remote MCP servers with OAuth sign-in (for example VS Code with Copilot, Gemini CLI, Windsurf or Mistral's Le Chat): add an MCP server or connector with the address above and, when asked, sign in with your Repe account.</p>
+
+<h2>What it can do</h2>
+<ul>
+  <li><strong>Read</strong>: period summary, workouts, progress for each exercise (and whether it has plateaued), muscle balance, routines, records and measurements.</li>
+  <li><strong>Create routines and log measurements</strong> (if you allow it): new routines go to the "Sugerencias" (Suggestions) folder so you can review them.</li>
+  <li><strong>Log, fix or delete workouts</strong> (if you allow it): it calculates volume and records like the app does. Logged workouts are private by default.</li>
+</ul>
+
+<h2>For developers</h2>
+<p>There's also a REST API with the same key. OpenAPI docs: <a href="https://vazvpvtxljbjyhtmrglo.supabase.co/functions/v1/api/v1/openapi.json">https://vazvpvtxljbjyhtmrglo.supabase.co/functions/v1/api/v1/openapi.json</a>.</p>
+
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap wide">
+    <div class="foot-brand">
+      <a class="brand" href="../en/"><img src="../logo.svg" alt="" width="24" height="24">Repe</a>
+      <p>Your workout, set by set.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <a href="../en/#features">Features</a>
+      <a href="../en/connect">Connect an AI</a>
+      <a href="../en/help">Help</a>
+    </nav>
+    <nav aria-label="Legal">
+      <h2>Legal</h2>
+      <a href="../en/privacy">Privacy</a>
+      <a href="../en/terms">Terms</a>
+      <a href="../en/credits">Credits</a>
+    </nav>
+    <p class="copyright">© 2026 Repe · <a href=".././" hreflang="es" lang="es">Español</a></p>
+  </div>
+</footer>
+<script>
+  // On mobile, the menu closes when an option is chosen.
+  document.querySelectorAll('details.menu a').forEach((a) =>
+    a.addEventListener('click', () => a.closest('details').removeAttribute('open')),
+  );
+</script>
+</body>
+</html>
