@@ -157,6 +157,7 @@ footer.site a:not(.brand) { color: var(--muted); }
 .button.secondary { background: var(--elevated); color: var(--text); border: 1px solid var(--border); }
 .button.secondary:hover { background: var(--surface); }
 .button.block { width: 100%; padding: 0 22px; }
+.button.soon, .button.soon:hover { cursor: default; background: transparent; color: var(--muted); border: 1px dashed var(--border); }
 
 /* Legal */
 .legal section { margin-bottom: 1.5em; }
